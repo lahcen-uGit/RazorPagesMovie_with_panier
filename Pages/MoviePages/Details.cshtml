@@ -1,0 +1,62 @@
+﻿@page
+@model RazorPagesMovie.Pages.MoviePages.DetailsModel
+@inject RazorPagesMovie.Services.MovieImageService MovieImages
+
+@{
+    ViewData["Title"] = Model.Movie.Title;
+    var imageUrl = MovieImages.GetUrl(Model.Movie.Id);
+}
+
+<a asp-page="/Catalogue/Index" class="back-link">← Retour au catalogue</a>
+
+<div class="movie-detail">
+    <div class="detail-poster">
+        @if (imageUrl != null)
+        {
+            <img src="@imageUrl" alt="@Model.Movie.Title" />
+        }
+        else
+        {
+            <div class="poster-empty">Pas d'image</div>
+        }
+    </div>
+
+    <div class="detail-info">
+        <div class="detail-genre">@Model.Movie.Genre</div>
+        <h1 class="detail-title">@Model.Movie.Title</h1>
+
+        <div class="detail-chips">
+            <span class="chip chip-dark">@Model.Movie.Rating</span>
+            <span class="chip">@Model.Movie.ReleaseDate.Year</span>
+        </div>
+
+        <div class="detail-price">
+            <span class="price-label">Prix</span>
+            <span class="price-value">@Html.DisplayFor(model => model.Movie.Price)</span>
+        </div>
+
+        <dl class="detail-specs">
+            <div>
+                <dt>@Html.DisplayNameFor(model => model.Movie.Title)</dt>
+                <dd>@Html.DisplayFor(model => model.Movie.Title)</dd>
+            </div>
+            <div>
+                <dt>@Html.DisplayNameFor(model => model.Movie.ReleaseDate)</dt>
+                <dd>@Html.DisplayFor(model => model.Movie.ReleaseDate)</dd>
+            </div>
+            <div>
+                <dt>@Html.DisplayNameFor(model => model.Movie.Genre)</dt>
+                <dd>@Html.DisplayFor(model => model.Movie.Genre)</dd>
+            </div>
+            <div>
+                <dt>@Html.DisplayNameFor(model => model.Movie.Rating)</dt>
+                <dd>@Html.DisplayFor(model => model.Movie.Rating)</dd>
+            </div>
+        </dl>
+
+        <div class="detail-actions">
+            <a asp-page="./Edit" asp-route-id="@Model.Movie.Id" class="btn btn-dark">Modifier</a>
+            <a asp-page="./Index" class="btn btn-outline-secondary">Gérer les films</a>
+        </div>
+    </div>
+</div>

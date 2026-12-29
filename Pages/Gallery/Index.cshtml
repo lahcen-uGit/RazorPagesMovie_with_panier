@@ -1,0 +1,32 @@
+﻿@page
+@model RazorPagesMovie.Pages.Gallery.IndexModel
+
+@{
+    ViewData["Title"] = "Galerie";
+}
+
+<h1>Galerie</h1>
+
+<form method="post" enctype="multipart/form-data" class="mb-4">
+    <div class="input-group">
+        <input type="file" asp-for="Upload" class="form-control" accept="image/*" />
+        <button type="submit" class="btn btn-primary">Envoyer</button>
+    </div>
+    <span asp-validation-for="Upload" class="text-danger"></span>
+</form>
+
+@if (Model.Images.Count == 0)
+{
+    <p>Aucune image pour le moment.</p>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var image in Model.Images)
+        {
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="@image" class="img-fluid rounded shadow-sm" alt="Image de la galerie" />
+            </div>
+        }
+    </div>
+}

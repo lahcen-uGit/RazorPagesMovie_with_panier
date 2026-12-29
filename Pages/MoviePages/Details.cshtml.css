@@ -1,0 +1,134 @@
+﻿/* Styles propres à la page Details (isolation CSS) */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    color: #6c757d;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #212529;
+}
+
+/* Deux colonnes : l'affiche à gauche, les informations à droite */
+.movie-detail {
+    display: grid;
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+/* Sur petit écran : une seule colonne */
+@media (max-width: 768px) {
+    .movie-detail {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-poster {
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 2 / 3;
+    background: #1f2430;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.detail-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.poster-empty {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8a93a6;
+}
+
+.detail-genre {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #d39e00;
+}
+
+.detail-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin: 0.25rem 0 0.75rem;
+    line-height: 1.15;
+}
+
+.detail-chips {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.chip {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: #f1f3f5;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.chip-dark {
+    background: #212529;
+    color: #fff;
+}
+
+.detail-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 12px;
+    background: #fff8e1;
+    margin-bottom: 1.75rem;
+}
+
+.price-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.price-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+}
+
+/* Fiche technique en grille de 2 colonnes */
+.detail-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
+    margin-bottom: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #e9ecef;
+}
+
+.detail-specs dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.detail-specs dd {
+    margin: 0.15rem 0 0;
+    font-size: 1.05rem;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}

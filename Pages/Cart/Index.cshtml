@@ -1,0 +1,71 @@
+﻿@page
+@model RazorPagesMovie.Pages.Cart.IndexModel
+@inject RazorPagesMovie.Services.MovieImageService MovieImages
+
+@{
+    ViewData["Title"] = "Panier";
+}
+
+<h1>Panier</h1>
+
+@if (Model.Lines.Count == 0)
+{
+    <p>Votre panier est vide.</p>
+    <p><a asp-page="/Catalogue/Index">Voir le catalogue</a></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Quantité</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var line in Model.Lines)
+            {
+                var imageUrl = MovieImages.GetUrl(line.Movie.Id);
+
+                <tr>
+                    <td>
+                        @if (imageUrl != null)
+                        {
+                            <img src="@imageUrl" alt="@line.Movie.Title" style="width: 50px;" />
+                        }
+                    </td>
+                    <td>@line.Movie.Title</td>
+                    <td>@line.Movie.Price.ToString("N2")</td>
+                    <td>
+                        <form method="post" asp-page-handler="Update" asp-route-id="@line.Movie.Id" class="d-flex gap-1">
+                            <input type="number" name="quantity" value="@line.Quantity" min="0" max="99" class="form-control form-control-sm" style="width: 70px;" />
+                            <input type="submit" value="OK" class="btn btn-sm btn-secondary" />
+                        </form>
+                    </td>
+                    <td>@line.Total.ToString("N2")</td>
+                    <td>
+                        <form method="post" asp-page-handler="Remove" asp-route-id="@line.Movie.Id">
+                            <input type="submit" value="Retirer" class="btn btn-link p-0" />
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="4" class="text-end">Total</th>
+                <th>@Model.GrandTotal.ToString("N2")</th>
+                <th></th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <form method="post" asp-page-handler="Clear" class="d-inline">
+        <input type="submit" value="Vider le panier" class="btn btn-secondary" />
+    </form>
+    <a asp-page="/Catalogue/Index" class="ms-2">Continuer mes achats</a>
+}
