@@ -1,14 +1,3 @@
-# RazorPagesMovie
-
-Application web **ASP.NET Core Razor Pages** (.NET 10) réalisée à partir du tutoriel Microsoft
-« Bien démarrer avec Razor Pages », avec quelques ajouts :
-
-- gestion des films (liste, ajout, modification, suppression) avec **Entity Framework Core** et **SQL Server LocalDB** ;
-- une **image** par film ;
-- une page **Catalogue** qui affiche les films sous forme de cartes ;
-- un **panier** stocké dans un **cookie** du navigateur.
-
----
 
 ## Le panier
 
@@ -71,33 +60,11 @@ Les pages ne touchent jamais au cookie : elles appellent les méthodes du servic
 - **Retirer** : `OnPostRemove(id)` → `_cart.Remove(id)` enlève le film du dictionnaire et réécrit le cookie.
 - **Vider le panier** : `OnPostClear()` → `_cart.Clear()` supprime le cookie `Cart`.
 
-### Fichiers concernés
 
-| Fichier | Rôle |
-|---|---|
-| `Services/CartService.cs` | Lecture / écriture du cookie et règles du panier |
-| `Pages/Catalogue/Index.cshtml` + `.cs` | Cartes des films et bouton « Ajouter au panier » |
-| `Pages/Cart/Index.cshtml` + `.cs` | Page Panier : tableau, quantité, retirer, vider, total |
-| `Pages/Shared/_Layout.cshtml` | Lien « Panier (n) » dans le menu |
-| `Program.cs` | Enregistrement du service (`AddHttpContextAccessor`, `AddScoped<CartService>`) |
+
+
 
 ### Diagramme de classes
 
 ![Diagramme de classes du panier](docs/diagramme-classes-panier.png)
 
-### Limites
-
-- Le panier est lié à **un navigateur** : il n'est pas partagé entre deux appareils.
-- Si l'utilisateur supprime ses cookies, le panier est perdu.
-- Un cookie est limité à environ 4 Ko (suffisant pour quelques films).
-
----
-
-## Lancer le projet
-
-1. Ouvrir `RazorPagesMovie.slnx` dans Visual Studio.
-2. Dans la **Console du Gestionnaire de package**, créer la base de données :
-   ```
-   Update-Database
-   ```
-3. Lancer l'application avec **F5**. Les films d'exemple sont ajoutés automatiquement au premier démarrage.
